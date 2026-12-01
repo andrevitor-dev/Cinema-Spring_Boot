@@ -117,3 +117,84 @@ body {
     border: 1px solid #662e2e;
     margin-bottom: 15px;
 }
+
+.topo-consulta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.topo-consulta h2 {
+    color: #d4af37;
+    margin: 0;
+    font-size: 1.4em;
+}
+
+.form-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background-color: #1a1a1e;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid #2a2a30;
+    margin: 20px 0;
+}
+
+.form-filtro input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 14px;
+    background-color: #121214;
+    border: 1px solid #2a2a30;
+    border-radius: 4px;
+    color: #f0f0f2;
+    font-size: 0.95em;
+    transition: border-color 0.2s;
+}
+
+.form-filtro input[type="text"]::placeholder {
+    color: #7a7a85;
+}
+
+.form-filtro input[type="text"]:focus {
+    outline: none;
+    border-color: #d4af37;
+}
+
+.btn-filtrar {
+    background-color: #d4af37;
+    color: #121214;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-filtrar:hover {
+    background-color: #b89628;
+}
+
+.btn-limpar {
+    background-color: transparent;
+    color: #a0a0a8;
+    padding: 9px 16px;
+    border: 1px solid #2a2a30;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-limpar:hover {
+    background-color: #24242c;
+    color: #f0f0f2;
+}

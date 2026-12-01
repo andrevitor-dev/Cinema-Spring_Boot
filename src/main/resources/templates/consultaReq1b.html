@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Req. 1B - Equipes e Funcionários</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <div class="topo-consulta">
+        <h2>Req. 1 (Isaque Alves) - Equipes e Funcionários (equipe + filme + integra + funcionario)</h2>
+        <a href="/" class="estiloBotaoLink">Voltar à Página Inicial</a>
+    </div>
+
+    <form method="get" th:action="@{/consultas/req1-equipes-funcionarios}" class="form-filtro">
+        <input type="text" name="tipoEquipe" th:value="${tipoEquipe}" placeholder="Filtrar por tipo de equipe..." />
+        <input type="text" name="funcao" th:value="${funcao}" placeholder="Filtrar por função..." />
+        <button type="submit" class="btn-filtrar">Filtrar</button>
+        <a th:href="@{/consultas/req1-equipes-funcionarios}" class="btn-limpar">Limpar</a>
+    </form>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>ID Equipe</th>
+                <th>Tipo de Equipe</th>
+                <th>Filme</th>
+                <th>Funcionário</th>
+                <th>Função</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${resultados}">
+                <td th:text="${item.idEquipe}"></td>
+                <td th:text="${item.tipoEquipe}"></td>
+                <td th:text="${item.tituloFilme}"></td>
+                <td th:text="${item.nomeFuncionario}"></td>
+                <td th:text="${item.funcao}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

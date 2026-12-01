@@ -6,10 +6,12 @@ import java.util.List;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+
 import br.edu.ifpb.cinema.dto.DiretorDTO;
+import br.edu.ifpb.cinema.dto.DiretorPorNacionalidadeDTO;
 import br.edu.ifpb.cinema.model.Diretor;
 
-@Repository 
+@Repository
 public class DiretorDAO {
 
     private final JdbcClient jdbcClient;
@@ -20,7 +22,7 @@ public class DiretorDAO {
 
     public List<Diretor> listar() {
         return this.jdbcClient.sql("SELECT id_diretor, nome, data_nascimento, email, telefone, id_nacionalidade FROM diretor")
-                    .query(Diretor.class).list();
+                .query(Diretor.class).list();
     }
 
     public Integer salvar(Diretor diretor) {
@@ -62,6 +64,7 @@ public class DiretorDAO {
                 .update();
     }
 
+    // Usa INNER JOIN e DTO pra trazer diretor + nome da nacionalidade sem expor a entidade direto
     public List<DiretorDTO> listarDiretoresComNacionalidade() {
         String sql = "SELECT d.id_diretor, d.nome AS nome_diretor, d.data_nascimento, d.email, d.telefone, d.id_nacionalidade, n.nome AS nome_nacionalidade " +
                      "FROM diretor d INNER JOIN nacionalidade n ON d.id_nacionalidade = n.id_nacionalidade";
@@ -69,6 +72,28 @@ public class DiretorDAO {
         return this.jdbcClient.sql(sql).query(rowMapper).list();
     }
 
+    // Cumpre o Req 2: JOIN em 2 tabelas + GROUP BY + COUNT + ORDER BY, retornando DTO
+    public List<DiretorPorNacionalidadeDTO> contarDiretoresPorNacionalidade() {
+        String sql = """
+            SELECT n.nome AS nome_nacionalidade,
+                   COUNT(d.id_diretor) AS total_diretores
+            FROM nacionalidade n
+            INNER JOIN diretor d ON d.id_nacionalidade = n.id_nacionalidade
+            GROUP BY n.id_nacionalidade, n.nome
+            ORDER BY total_diretores DESC, n.nome ASC
+            """;
+
+        return jdbcClient.sql(sql)
+                .query((rs, rowNum) -> {
+                    DiretorPorNacionalidadeDTO dto = new DiretorPorNacionalidadeDTO();
+                    dto.setNomeNacionalidade(rs.getString("nome_nacionalidade"));
+                    dto.setTotalDiretores(rs.getLong("total_diretores"));
+                    return dto;
+                })
+                .list();
+    }
+
+    // Mapeia o resultado da consulta pro DiretorDTO
     private final RowMapper<DiretorDTO> rowMapper = (rs, rowNum) -> {
         DiretorDTO dto = new DiretorDTO();
         dto.setIdDiretor(rs.getInt("id_diretor"));

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Req. 1 - Elenco por Personagem e Nacionalidade</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <div class="topo-consulta">
+        <h2>Req. 1 (André Vitor) - Elenco (filme + atua + ator + nacionalidade)</h2>
+        <a href="/" class="estiloBotaoLink">Voltar à Página Inicial</a>
+    </div>
+
+    <form method="get" th:action="@{/consultas/req1-elenco-filme}" class="form-filtro">
+        <input type="text" name="personagem" th:value="${personagem}" placeholder="Filtrar por personagem..." />
+        <input type="text" name="nacionalidade" th:value="${nacionalidade}" placeholder="Filtrar por nacionalidade..." />
+        <button type="submit" class="btn-filtrar">Filtrar</button>
+        <a th:href="@{/consultas/req1-elenco-filme}" class="btn-limpar">Limpar</a>
+    </form>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>Filme</th>
+                <th>Personagem</th>
+                <th>Ator</th>
+                <th>Nacionalidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${resultados}">
+                <td th:text="${item.tituloFilme}"></td>
+                <td th:text="${item.personagem}"></td>
+                <td th:text="${item.nomeAtor}"></td>
+                <td th:text="${item.nomeNacionalidade}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

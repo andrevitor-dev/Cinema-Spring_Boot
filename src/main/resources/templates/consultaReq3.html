@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Req. 3 - Filmes e Estúdios</title>
+    <link th:href="@{/css/estiloPaginaListagem.css}" rel="stylesheet" />
+</head>
+<body>
+    <div class="topo-consulta">
+        <h2>Req. 3 (André Vitor) - Filmes e Estúdios (INNER JOIN + LEFT JOIN + WHERE + ORDER BY)</h2>
+        <a href="/" class="estiloBotaoLink">Voltar à Página Inicial</a>
+    </div>
+
+    <form method="get" th:action="@{/consultas/req3-filmes-estudios}" class="form-filtro">
+        <input type="text" name="genero" th:value="${genero}" placeholder="Filtrar por gênero do filme..." />
+        <button type="submit" class="btn-filtrar">Filtrar</button>
+        <a th:href="@{/consultas/req3-filmes-estudios}" class="btn-limpar">Limpar</a>
+    </form>
+
+    <table class="tabela-listagem">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Lançamento</th>
+                <th>Gênero</th>
+                <th>Nº Estúdio</th>
+                <th>Área (m²)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${resultados}">
+                <td th:text="${item.idFilme}"></td>
+                <td th:text="${item.titulo}"></td>
+                <td th:text="${item.dataLancamento}"></td>
+                <td th:text="${item.genero}"></td>
+                <td th:text="${item.numeroEstudio != null ? item.numeroEstudio : 'Sem estúdio'}"></td>
+                <td th:text="${item.areaEstudio != null ? item.areaEstudio : '-'}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
